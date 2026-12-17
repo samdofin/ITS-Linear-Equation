@@ -1,0 +1,581 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/its/linear-equations-tutor"
+         xmlns="http://www.semanticweb.org/its/linear-equations-tutor#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/its/linear-equations-tutor">
+  <rdfs:label xml:lang="en">Linear Equations Intelligent Tutoring System Ontology</rdfs:label>
+  <rdfs:comment xml:lang="en">Slim ontology for an ITS that teaches solving linear equations. Wrong answers are linked to misconceptions so the tutor can give targeted feedback.</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#hasPrerequisite">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#LearningTopic"/>
+  <rdfs:range rdf:resource="#LearningTopic"/>
+  <rdfs:label xml:lang="en">has prerequisite</rdfs:label>
+  <rdfs:comment xml:lang="en">This topic must be learned after the other one. Transitive.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#belongsToTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#LearningTopic"/>
+  <rdfs:label xml:lang="en">belongs to topic</rdfs:label>
+  <rdfs:comment xml:lang="en">The topic this question practises.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasErrorPattern">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#ErrorPattern"/>
+  <rdfs:label xml:lang="en">has error pattern</rdfs:label>
+  <rdfs:comment xml:lang="en">A known wrong answer for this question.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#indicatesMisconception">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErrorPattern"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">indicates misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">The misconception that most likely caused this wrong answer.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCommonMisconception">
+  <rdfs:domain rdf:resource="#LearningTopic"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">has common misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">A misconception often seen in this topic.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#violatesPrinciple">
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">violates principle</rdfs:label>
+  <rdfs:comment xml:lang="en">The principle broken by this misconception.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMastered">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#LearningTopic"/>
+  <rdfs:label xml:lang="en">has mastered</rdfs:label>
+  <rdfs:comment xml:lang="en">The learner has mastered this topic.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasShownMisconception">
+  <rdfs:domain rdf:resource="#Learner"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">has shown misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">The learner has made an error linked to this misconception.</rdfs:comment>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#equationText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">equation text</rdfs:label>
+  <rdfs:comment xml:lang="en">The equation shown to the learner.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">correct answer</rdfs:label>
+  <rdfs:comment xml:lang="en">The correct value of x.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">difficulty level</rdfs:label>
+  <rdfs:comment xml:lang="en">1 (easiest) to 5 (hardest).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#wrongAnswer">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErrorPattern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">wrong answer</rdfs:label>
+  <rdfs:comment xml:lang="en">The wrong answer text for this error pattern.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#topicOrder">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:label xml:lang="en">topic order</rdfs:label>
+  <rdfs:comment xml:lang="en">Position of the topic in the learning path.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">hint text</rdfs:label>
+  <rdfs:comment xml:lang="en">A short hint for the topic (first level of help).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#workedExample">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#LearningTopic"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">worked example</rdfs:label>
+  <rdfs:comment xml:lang="en">A full worked example for the topic (second level of help).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#feedbackText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Misconception"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label xml:lang="en">feedback text</rdfs:label>
+  <rdfs:comment xml:lang="en">Feedback that explains the misconception and how to fix it.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#LearningTopic">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Learning Topic</rdfs:label>
+  <rdfs:comment xml:lang="en">A level in the learning path. Topics are linked by prerequisites.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedTopic">
+  <rdfs:subClassOf rdf:resource="#LearningTopic"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#LearningTopic"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasPrerequisite"/>
+          <owl:hasValue rdf:resource="#topic_TwoStep"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Advanced Topic</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a topic that needs two-step equations first (directly or indirectly).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Question">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#belongsToTopic"/>
+      <owl:onClass rdf:resource="#LearningTopic"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#correctAnswer"/>
+      <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Question</rdfs:label>
+  <rdfs:comment xml:lang="en">A practice question. It belongs to one topic and has one correct answer.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ErrorPattern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#indicatesMisconception"/>
+      <owl:onClass rdf:resource="#Misconception"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Error Pattern</rdfs:label>
+  <rdfs:comment xml:lang="en">A common wrong answer to a question. It points to the misconception that caused it.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#violatesPrinciple"/>
+      <owl:someValuesFrom rdf:resource="#AlgebraicPrinciple"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="en">Misconception</rdfs:label>
+  <rdfs:comment xml:lang="en">A wrong idea or faulty method learners often show in algebra (Ndemo and Ndemo, 2018).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ConceptualError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <owl:disjointWith rdf:resource="#ProceduralError"/>
+  <rdfs:label xml:lang="en">Conceptual Error</rdfs:label>
+  <rdfs:comment xml:lang="en">A misconception caused by weak understanding of an idea.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ProceduralError">
+  <rdfs:subClassOf rdf:resource="#Misconception"/>
+  <rdfs:label xml:lang="en">Procedural Error</rdfs:label>
+  <rdfs:comment xml:lang="en">A misconception caused by using a method or rule wrongly.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AlgebraicPrinciple">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Algebraic Principle</rdfs:label>
+  <rdfs:comment xml:lang="en">A rule that must be followed when solving equations.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Learner">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="en">Learner</rdfs:label>
+  <rdfs:comment xml:lang="en">A student who uses the tutor.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#LearnerNeedingSupport">
+  <rdfs:subClassOf rdf:resource="#Learner"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Learner"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasShownMisconception"/>
+          <owl:someValuesFrom rdf:resource="#Misconception"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="en">Learner Needing Support</rdfs:label>
+  <rdfs:comment xml:lang="en">Defined class: a learner who has shown at least one misconception.</rdfs:comment>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#principle_BalanceRule">
+  <rdf:type rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">Balance Rule</rdfs:label>
+  <rdfs:comment xml:lang="en">Whatever you do to one side, do to the other side.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#principle_InverseOperations">
+  <rdf:type rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">Inverse Operations</rdfs:label>
+  <rdfs:comment xml:lang="en">Undo + with -, and × with ÷.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#principle_DistributiveLaw">
+  <rdf:type rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">Distributive Law</rdfs:label>
+  <rdfs:comment xml:lang="en">a(b + c) = ab + ac: multiply every term in the bracket.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#principle_LikeTermsRule">
+  <rdf:type rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">Like Terms Rule</rdfs:label>
+  <rdfs:comment xml:lang="en">Only terms with the same letter part can be added.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#principle_ReverseOrder">
+  <rdf:type rdf:resource="#AlgebraicPrinciple"/>
+  <rdfs:label xml:lang="en">Reverse Order Rule</rdfs:label>
+  <rdfs:comment xml:lang="en">Undo + and - before × and ÷.</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#topic_OneStep">
+  <rdf:type rdf:resource="#LearningTopic"/>
+  <hasCommonMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <hasCommonMisconception rdf:resource="#mis_OneSideOnly"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</topicOrder>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Look at what is done to x and do the opposite to both sides.</hintText>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 7 = 12. Subtract 7 from both sides: x = 5.</workedExample>
+  <rdfs:label xml:lang="en">One-step equations</rdfs:label>
+  <rdfs:comment xml:lang="en">e.g. x + 7 = 12 or 3x = 18</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#topic_TwoStep">
+  <rdf:type rdf:resource="#LearningTopic"/>
+  <hasPrerequisite rdf:resource="#topic_OneStep"/>
+  <hasCommonMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <hasCommonMisconception rdf:resource="#mis_WrongOrderOfSteps"/>
+  <hasCommonMisconception rdf:resource="#mis_SignError"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</topicOrder>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undo the + or - first, then the × or ÷.</hintText>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x + 3 = 11. Subtract 3: 2x = 8. Divide by 2: x = 4.</workedExample>
+  <rdfs:label xml:lang="en">Two-step equations</rdfs:label>
+  <rdfs:comment xml:lang="en">e.g. 2x + 3 = 11</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#topic_Brackets">
+  <rdf:type rdf:resource="#LearningTopic"/>
+  <hasPrerequisite rdf:resource="#topic_TwoStep"/>
+  <hasCommonMisconception rdf:resource="#mis_IncompleteDistribution"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</topicOrder>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Expand the brackets first: multiply every term inside.</hintText>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2(x + 3) = 14. Expand: 2x + 6 = 14. Subtract 6: 2x = 8. Divide by 2: x = 4.</workedExample>
+  <rdfs:label xml:lang="en">Equations with brackets</rdfs:label>
+  <rdfs:comment xml:lang="en">e.g. 2(x + 3) = 14</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#topic_BothSides">
+  <rdf:type rdf:resource="#LearningTopic"/>
+  <hasPrerequisite rdf:resource="#topic_Brackets"/>
+  <hasCommonMisconception rdf:resource="#mis_SignError"/>
+  <hasCommonMisconception rdf:resource="#mis_AddingUnlikeTerms"/>
+  <topicOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</topicOrder>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Get all the x terms on one side and the numbers on the other.</hintText>
+  <workedExample rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 2 = 3x + 10. Subtract 3x: 2x + 2 = 10. Subtract 2: 2x = 8. Divide by 2: x = 4.</workedExample>
+  <rdfs:label xml:lang="en">Unknowns on both sides</rdfs:label>
+  <rdfs:comment xml:lang="en">e.g. 5x + 2 = 3x + 10</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_WrongInverseOperation">
+  <rdf:type rdf:resource="#ProceduralError"/>
+  <violatesPrinciple rdf:resource="#principle_InverseOperations"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">To undo + 7, subtract 7. To undo × 3, divide by 3. Always use the opposite operation.</feedbackText>
+  <rdfs:label xml:lang="en">Wrong inverse operation</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_OneSideOnly">
+  <rdf:type rdf:resource="#ConceptualError"/>
+  <violatesPrinciple rdf:resource="#principle_BalanceRule"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">An equation is like a balance. What you do to one side, you must do to the other side.</feedbackText>
+  <rdfs:label xml:lang="en">Changing only one side</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_WrongOrderOfSteps">
+  <rdf:type rdf:resource="#ProceduralError"/>
+  <violatesPrinciple rdf:resource="#principle_ReverseOrder"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Undo the + or - first, then the × or ÷. For 2x + 3 = 11: subtract 3, then divide by 2.</feedbackText>
+  <rdfs:label xml:lang="en">Wrong order of steps</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_IncompleteDistribution">
+  <rdf:type rdf:resource="#ProceduralError"/>
+  <violatesPrinciple rdf:resource="#principle_DistributiveLaw"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The number outside the bracket multiplies every term inside: 2(x + 3) = 2x + 6.</feedbackText>
+  <rdfs:label xml:lang="en">Expanding brackets only partly</rdfs:label>
+  <rdfs:comment xml:lang="en">Source: Ndemo and Ndemo (2018)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_SignError">
+  <rdf:type rdf:resource="#ProceduralError"/>
+  <violatesPrinciple rdf:resource="#principle_BalanceRule"/>
+  <violatesPrinciple rdf:resource="#principle_InverseOperations"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When a term moves to the other side, its sign changes, because you subtract (or add) it on both sides.</feedbackText>
+  <rdfs:label xml:lang="en">Sign error</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#mis_AddingUnlikeTerms">
+  <rdf:type rdf:resource="#ConceptualError"/>
+  <violatesPrinciple rdf:resource="#principle_LikeTermsRule"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Only like terms can be added. 3x and 4 are not alike, so 3x + 4 is not 7x.</feedbackText>
+  <rdfs:label xml:lang="en">Adding unlike terms</rdfs:label>
+  <rdfs:comment xml:lang="en">Source: Ndemo and Ndemo (2018)</rdfs:comment>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q1">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_OneStep"/>
+  <hasErrorPattern rdf:resource="#error_q1_1"/>
+  <hasErrorPattern rdf:resource="#error_q1_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x + 7 = 12</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <rdfs:label xml:lang="en">q1: x + 7 = 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q1_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">19</wrongAnswer>
+  <rdfs:label xml:lang="en">q1 wrong answer 19</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q1_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_OneSideOnly"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">12</wrongAnswer>
+  <rdfs:label xml:lang="en">q1 wrong answer 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q2">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_OneStep"/>
+  <hasErrorPattern rdf:resource="#error_q2_1"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x = 18</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+  <rdfs:label xml:lang="en">q2: 3x = 18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q2_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">15</wrongAnswer>
+  <rdfs:label xml:lang="en">q2 wrong answer 15</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q3">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_TwoStep"/>
+  <hasErrorPattern rdf:resource="#error_q3_1"/>
+  <hasErrorPattern rdf:resource="#error_q3_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2x + 3 = 11</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+  <rdfs:label xml:lang="en">q3: 2x + 3 = 11</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q3_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_WrongOrderOfSteps"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2.5</wrongAnswer>
+  <rdfs:label xml:lang="en">q3 wrong answer 2.5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q3_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">7</wrongAnswer>
+  <rdfs:label xml:lang="en">q3 wrong answer 7</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q4">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_TwoStep"/>
+  <hasErrorPattern rdf:resource="#error_q4_1"/>
+  <hasErrorPattern rdf:resource="#error_q4_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4x + 6 = 2</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-1</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <rdfs:label xml:lang="en">q4: 4x + 6 = 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q4_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_SignError"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1</wrongAnswer>
+  <rdfs:label xml:lang="en">q4 wrong answer 1</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q4_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_WrongInverseOperation"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</wrongAnswer>
+  <rdfs:label xml:lang="en">q4 wrong answer 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q5">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_Brackets"/>
+  <hasErrorPattern rdf:resource="#error_q5_1"/>
+  <hasErrorPattern rdf:resource="#error_q5_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2(x + 3) = 14</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <rdfs:label xml:lang="en">q5: 2(x + 3) = 14</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q5_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_IncompleteDistribution"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5.5</wrongAnswer>
+  <rdfs:label xml:lang="en">q5 wrong answer 5.5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q5_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_IncompleteDistribution"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8</wrongAnswer>
+  <rdfs:label xml:lang="en">q5 wrong answer 8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q6">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_Brackets"/>
+  <hasErrorPattern rdf:resource="#error_q6_1"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3(x - 2) = 12</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+  <rdfs:label xml:lang="en">q6: 3(x - 2) = 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q6_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_IncompleteDistribution"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">18</wrongAnswer>
+  <rdfs:label xml:lang="en">q6 wrong answer 18</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q7">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_BothSides"/>
+  <hasErrorPattern rdf:resource="#error_q7_1"/>
+  <hasErrorPattern rdf:resource="#error_q7_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5x + 2 = 3x + 10</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</difficultyLevel>
+  <rdfs:label xml:lang="en">q7: 5x + 2 = 3x + 10</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q7_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_SignError"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.5</wrongAnswer>
+  <rdfs:label xml:lang="en">q7 wrong answer 1.5</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q7_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_SignError"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">6</wrongAnswer>
+  <rdfs:label xml:lang="en">q7 wrong answer 6</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#question_q8">
+  <rdf:type rdf:resource="#Question"/>
+  <belongsToTopic rdf:resource="#topic_BothSides"/>
+  <hasErrorPattern rdf:resource="#error_q8_1"/>
+  <hasErrorPattern rdf:resource="#error_q8_2"/>
+  <equationText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3x + 4 = x + 12</equationText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">4</correctAnswer>
+  <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</difficultyLevel>
+  <rdfs:label xml:lang="en">q8: 3x + 4 = x + 12</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q8_1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_AddingUnlikeTerms"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2</wrongAnswer>
+  <rdfs:label xml:lang="en">q8 wrong answer 2</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#error_q8_2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <indicatesMisconception rdf:resource="#mis_SignError"/>
+  <wrongAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#string">8</wrongAnswer>
+  <rdfs:label xml:lang="en">q8 wrong answer 8</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#learner_Amina">
+  <rdf:type rdf:resource="#Learner"/>
+  <hasMastered rdf:resource="#topic_OneStep"/>
+  <hasShownMisconception rdf:resource="#mis_WrongOrderOfSteps"/>
+  <rdfs:label xml:lang="en">Amina</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#topic_OneStep"/>
+    <rdf:Description rdf:about="#topic_TwoStep"/>
+    <rdf:Description rdf:about="#topic_Brackets"/>
+    <rdf:Description rdf:about="#topic_BothSides"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#LearningTopic"/>
+    <rdf:Description rdf:about="#Question"/>
+    <rdf:Description rdf:about="#ErrorPattern"/>
+    <rdf:Description rdf:about="#Misconception"/>
+    <rdf:Description rdf:about="#AlgebraicPrinciple"/>
+    <rdf:Description rdf:about="#Learner"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
